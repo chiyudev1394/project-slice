@@ -28,7 +28,6 @@ script = ExtResource("2_kqrft")
 [node name="Player" parent="GameObjects" unique_id=726853529 instance=ExtResource("5_1hp5s")]
 unique_name_in_owner = true
 position = Vector2(320, 181)
-max_life_time = 1000.0
 
 [node name="Box" type="Node2D" parent="GameObjects" unique_id=75352283]
 unique_name_in_owner = true
@@ -84,6 +83,7 @@ wait_time = 2.0
 
 [node name="Kamikaze1" parent="GameObjects/Opponents/Kamikazes" unique_id=621785257 instance=ExtResource("8_1hp5s")]
 position = Vector2(241, 62)
+damage = 3.0
 
 [node name="UI" type="Control" parent="." unique_id=991236066]
 unique_name_in_owner = true
