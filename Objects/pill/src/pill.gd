@@ -31,7 +31,7 @@ func activate() -> void:
 
 func sliced(slicer: Node2D, slice_pos : Vector2, slice_normal : Vector2) -> bool:
 	#print("Pill is sliced at relative vector: ", slice_pos - global_position)
-	slicer.cur_life_time = min(slicer.cur_life_time + score_points, slicer.max_life_time)
+	slicer.receive_heal(score_points)
 	#print(slicer.cur_life_time) 
 	self.deactivate()
 	pill_sliced.emit()

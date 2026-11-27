@@ -95,3 +95,9 @@ func _process(delta: float) -> void:
 
 func get_size() -> Vector2:
 	return sprite.texture.get_size() * sprite.scale
+
+func receive_heal(heal_points: float) -> void:
+	self.cur_life_time = clamp(cur_life_time + heal_points, 0.0, max_life_time)
+
+func receive_damage(damage: float) -> void:
+	self.receive_heal(-damage)

@@ -13,6 +13,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print(player.global_position - self.global_position)
 	move_dir = (player.global_position - self.global_position).normalized()
 	self.global_position += move_dir * delta * move_speed
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area is Player:
+		print("AAAAAAAAAAAAAAAAAAAAAAAAA")
