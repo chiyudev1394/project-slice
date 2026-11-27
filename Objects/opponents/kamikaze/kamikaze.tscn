@@ -3,11 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://jymkebho6tbu" path="res://Resources/icon.svg" id="1_btts3"]
 [ext_resource type="Script" uid="uid://opedt4f0o67e" path="res://Objects/opponents/kamikaze/src/kamikaze.gd" id="1_mjxo5"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_mjxo5"]
+radius = 8.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugj00"]
 size = Vector2(12, 12)
 
-[node name="Kamikaze" type="Area2D" unique_id=621785257]
+[node name="Kamikaze" type="RigidBody2D" unique_id=969455486]
 collision_layer = 8
+collision_mask = 8
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
 script = ExtResource("1_mjxo5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1516335096]
@@ -16,6 +23,12 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_btts3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=36861364]
+shape = SubResource("CircleShape2D_mjxo5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=431146090]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=897392140]
 shape = SubResource("RectangleShape2D_ugj00")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
