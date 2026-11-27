@@ -42,7 +42,7 @@ Pause={
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Walls"
 2d_physics/layer_3="Pills"
-2d_physics/layer_4="Spikes"
+2d_physics/layer_4="Danger"
 
 [physics]
 

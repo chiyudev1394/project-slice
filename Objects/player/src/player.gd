@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		var hit_pos_ray : Vector2 = ray_cast.get_collision_point()
 		var hit_normal : Vector2 = ray_cast.get_collision_normal()
 		
-		if perform_slice:
+		if perform_slice and obj.has_method("sliced"):
 			obj.sliced(self, hit_pos_ray, hit_normal)
 		
 		if obj is Wall:

@@ -7,6 +7,7 @@
 size = Vector2(12, 12)
 
 [node name="Kamikaze" type="Area2D" unique_id=621785257]
+collision_layer = 8
 script = ExtResource("1_mjxo5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1516335096]
