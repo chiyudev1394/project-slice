@@ -1,8 +1,9 @@
 extends Area2D
 
-@onready var player : Player
-
 @export var move_speed : float = 100.0
+@export var damage : float = 50.0
+
+@onready var player : Player
 
 var move_dir : Vector2 = Vector2.ZERO
 
@@ -17,6 +18,7 @@ func _process(delta: float) -> void:
 	self.global_position += move_dir * delta * move_speed
 
 
-func _on_area_entered(area: Area2D) -> void:
-	if area is Player:
+func _on_area_entered(obj: Area2D) -> void:
+	if obj is Player:
+		obj.receive_damage(damage)
 		print("AAAAAAAAAAAAAAAAAAAAAAAAA")

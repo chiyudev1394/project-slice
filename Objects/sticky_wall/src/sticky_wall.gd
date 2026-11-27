@@ -48,9 +48,10 @@ func _process(delta: float) -> void:
 
 func sliced(slicer: Node2D, slice_pos : Vector2, slice_normal : Vector2) -> bool:
 	#print("Sliced at relative vector: ", slice_pos - global_position)
-	slicer.global_position = slice_pos
-	slicer.global_position += slice_normal * slicer.get_size() / 2
-	slicer.sprite.global_rotation = slice_normal.angle() + PI / 2
-	slicer.collision_shape.global_rotation = slice_normal.angle() + PI / 2
-	slicer.reparent(self)
+	var slicer_new_glob_pos : Vector2 = slice_pos + slice_normal * slicer.get_size() / 2
+	var slicer_new_glob_rot : float = slice_normal.angle() + PI / 2
+	
+	slicer.set_global_position(slicer_new_glob_pos)
+	slicer.set_global_rotation(slicer_new_glob_rot)
+	#slicer.reparent(self)
 	return false
