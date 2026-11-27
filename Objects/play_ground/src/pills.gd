@@ -59,4 +59,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# respawn not active pills
-	print(respawn_timer.time_left)
+	#print(respawn_timer.time_left)
+	pass

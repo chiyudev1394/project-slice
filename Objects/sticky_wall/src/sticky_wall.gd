@@ -22,9 +22,9 @@ func _move_objects_out() -> void:
 	var overlap_obj : Array[Area2D] = self.get_overlapping_areas()
 	
 	for obj in overlap_obj:
-		print(self.global_rotation)
+		#print(self.global_rotation)
 		obj.global_position += push_normal.rotated(self.global_rotation)
-		
+	
 	#overlap_obj = self.get_overlapping_areas()
 	
 	for obj in overlap_obj:

@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://dfp4nc23ocnp6" path="res://Objects/play_ground/src/game_objects.gd" id="2_kqrft"]
 [ext_resource type="PackedScene" uid="uid://bu5canu85t7e1" path="res://Objects/sticky_wall/sticky_wall.tscn" id="3_kqrft"]
 [ext_resource type="Script" uid="uid://bepxpbxhjo68w" path="res://Objects/play_ground/src/box.gd" id="4_1hp5s"]
-[ext_resource type="PackedScene" uid="uid://b0wlhfiqih766" path="res://Objects/spike/spike.tscn" id="4_rwdsh"]
 [ext_resource type="PackedScene" uid="uid://c12xuskm361ry" path="res://Objects/player/player.tscn" id="5_1hp5s"]
 [ext_resource type="PackedScene" uid="uid://c5v3wlrde7op2" path="res://UI/dead_screen/dead_screen.tscn" id="6_heyva"]
 [ext_resource type="Script" uid="uid://bxce78fmnqw3i" path="res://Objects/play_ground/src/pills.gd" id="7_updtv"]
+[ext_resource type="PackedScene" uid="uid://dfw8myoex6dor" path="res://Objects/opponents/kamikaze/kamikaze.tscn" id="8_1hp5s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tr26a"]
 bg_color = Color(0, 0, 0, 1)
@@ -27,47 +27,33 @@ script = ExtResource("2_kqrft")
 
 [node name="Player" parent="GameObjects" unique_id=726853529 instance=ExtResource("5_1hp5s")]
 unique_name_in_owner = true
-position = Vector2(592, 342)
+position = Vector2(320, 181)
+max_life_time = 1000.0
 
 [node name="Box" type="Node2D" parent="GameObjects" unique_id=75352283]
 unique_name_in_owner = true
-position = Vector2(320, 200)
+position = Vector2(320, 180)
 script = ExtResource("4_1hp5s")
 
 [node name="StickyWall1" parent="GameObjects/Box" unique_id=1306053804 instance=ExtResource("3_kqrft")]
-position = Vector2(0, -150)
-width_scale = 139.0
+position = Vector2(0, -130)
+width_scale = 134.0
 push_normal = Vector2(0, 1)
 
-[node name="Spike1" parent="GameObjects/Box/StickyWall1" unique_id=1576750808 instance=ExtResource("4_rwdsh")]
-position = Vector2(71, 2)
-rotation = -3.1415925
-
 [node name="StickyWall2" parent="GameObjects/Box" unique_id=820799604 instance=ExtResource("3_kqrft")]
-position = Vector2(280, 0)
-height_scale = 76.0
+position = Vector2(270, 0)
+height_scale = 66.0
 push_normal = Vector2(-1, 0)
 
-[node name="Spike1" parent="GameObjects/Box/StickyWall2" unique_id=1052278066 instance=ExtResource("4_rwdsh")]
-position = Vector2(-2, -40)
-rotation = -1.5707964
-
 [node name="StickyWall3" parent="GameObjects/Box" unique_id=91555869 instance=ExtResource("3_kqrft")]
-position = Vector2(0, 150)
-width_scale = 139.0
+position = Vector2(0, 130)
+width_scale = 134.0
 push_normal = Vector2(0, -1)
 
-[node name="Spike1" parent="GameObjects/Box/StickyWall3" unique_id=1358565719 instance=ExtResource("4_rwdsh")]
-position = Vector2(45, -2)
-
 [node name="StickyWall4" parent="GameObjects/Box" unique_id=1976609629 instance=ExtResource("3_kqrft")]
-position = Vector2(-280, 0)
-height_scale = 76.0
+position = Vector2(-270, 0)
+height_scale = 66.0
 push_normal = Vector2(1, 0)
-
-[node name="Spike1" parent="GameObjects/Box/StickyWall4" unique_id=1882712100 instance=ExtResource("4_rwdsh")]
-position = Vector2(2, 17)
-rotation = 1.5707964
 
 [node name="Pills" type="Node2D" parent="GameObjects" unique_id=1910510820]
 unique_name_in_owner = true
@@ -91,6 +77,13 @@ score_points = 2.0
 
 [node name="PillRespawnTimer" type="Timer" parent="GameObjects/Pills" unique_id=1839607532]
 wait_time = 2.0
+
+[node name="Opponents" type="Node2D" parent="GameObjects" unique_id=1653527279]
+
+[node name="Kamikazes" type="Node2D" parent="GameObjects/Opponents" unique_id=1064327596]
+
+[node name="Kamikaze1" parent="GameObjects/Opponents/Kamikazes" unique_id=621785257 instance=ExtResource("8_1hp5s")]
+position = Vector2(241, 62)
 
 [node name="UI" type="Control" parent="." unique_id=991236066]
 unique_name_in_owner = true

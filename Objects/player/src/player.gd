@@ -2,6 +2,7 @@ extends Area2D
 class_name Player
 
 @export var max_life_time : float = 10.0
+
 @onready var cur_life_time : float = max_life_time
 
 @onready var jump_dir : Vector2 = Vector2(0, 0)
